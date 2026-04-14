@@ -1,0 +1,24 @@
+{
+  "name": "Vasilisa",
+  "github": "stringchees",
+  "val_bpb": 2.8338,
+  "val_bpb_seeds": [2.8338],
+  "val_bpb_std": 0.0,
+  "artifact_size_bytes": 57932,
+  "techniques": [
+    "GDN-Hybrid blocks with learned scalar resid_lambda_attn/resid_lambda_mlp",
+    "Full causal Flash Attention (no SWA mask for throughput)",
+    "Parallel residuals (attn+MLP see same normed input)",
+    "Partial RoPE 16/64 head dims",
+    "Gated MLP with LeakyReLU(0.75)^2 activation",
+    "Per-block scalar QK gain init 5.25",
+    "Logit softcap 30.0",
+    "Depth-aware residual scale 1/sqrt(layer_idx+1)",
+    "GPTQ-lite post-training clip search 5 percentiles",
+    "EMA decay=0.997",
+    "Parallel Muon momentum=0.99 warmup from 0.92",
+    "Adam for embeddings/scalars wd=0.04",
+    "SP8192 tokenizer",
+    "int8+zstd-22 serialisation"
+  ]
+}
